@@ -1,0 +1,169 @@
+<template>
+    <lightning-card title="Branch Service Request Summary" icon-name="custom:custom18">
+        <div slot="actions" class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+            <div class="slds-col">
+                <lightning-combobox
+                    name="statusFilter"
+                    label="Filter by Status"
+                    variant="label-hidden"
+                    value={statusFilter}
+                    options={statusOptions}
+                    onchange={handleFilterChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col">
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    alternative-text="Refresh Service Requests"
+                    title="Refresh"
+                    onclick={handleRefresh}>
+                </lightning-button-icon>
+            </div>
+        </div>
+
+        <div class="slds-p-around_medium">
+            <!-- KPI Summary Row -->
+            <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="kpi-card kpi-total">
+                        <span class="kpi-label">Total Requests</span>
+                        <span class="kpi-value">{totalCount}</span>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="kpi-card kpi-open">
+                        <span class="kpi-label">Open Requests</span>
+                        <span class="kpi-value">{openCount}</span>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="kpi-card kpi-overdue">
+                        <span class="kpi-label">Overdue</span>
+                        <span class="kpi-value">{overdueCount}</span>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="kpi-card kpi-closed">
+                        <span class="kpi-label">Closed</span>
+                        <span class="kpi-value">{closedCount}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <template lwc:if={isLoading}>
+                <div class="state-container">
+                    <lightning-spinner alternative-text="Loading service requests" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Error State -->
+            <template lwc:elseif={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+
+            <!-- Empty State -->
+            <template lwc:elseif={isEmpty}>
+                <div class="empty-state slds-text-align_center slds-p-around_large">
+                    <lightning-icon icon-name="utility:info" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                    <p class="slds-text-heading_small">No Service Requests Found</p>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        Try changing the status filter or create a new Service Request.
+                    </p>
+                </div>
+            </template>
+
+            <!-- Data Table -->
+            <template lwc:else>
+                <div class="table-scroll">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col"><div class="slds-truncate">Request #</div></th>
+                                <th scope="col"><div class="slds-truncate">Customer</div></th>
+                                <th scope="col"><div class="slds-truncate">Branch</div></th>
+                                <th scope="col"><div class="slds-truncate">Category</div></th>
+                                <th scope="col"><div class="slds-truncate">Priority</div></th>
+                                <th scope="col"><div class="slds-truncate">Status</div></th>
+                                <th scope="col"><div class="slds-truncate">Days Open</div></th>
+                                <th scope="col"><div class="slds-truncate">Owner</div></th>
+                                <th scope="col"><div class="slds-truncate">Action</div></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={requests} for:item="req">
+                                <tr key={req.Id}>
+                                    <td>
+                                        <a href={req.recordUrl} data-id={req.Id} onclick={handleNavigateRecord}>
+                                            {req.Name}
+                                        </a>
+                                        <template lwc:if={req.Is_Overdue__c}>
+                                            <span class="overdue-pill slds-m-left_xx-small">OVERDUE</span>
+                                        </template>
+                                    </td>
+                                    <td>{req.customerName}</td>
+                                    <td>{req.branchName}</td>
+                                    <td>{req.Request_Category__c}</td>
+                                    <td>{req.Priority__c}</td>
+                                    <td>
+                                        <span class={req.statusClass}>{req.Status__c}</span>
+                                    </td>
+                                    <td>{req.Days_Open__c}</td>
+                                    <td>{req.ownerName}</td>
+                                    <td>
+                                        <template lwc:if={req.canStart}>
+                                            <lightning-button
+                                                label="Start"
+                                                variant="neutral"
+                                                data-id={req.Id}
+                                                onclick={handleStartWork}
+                                                class="slds-m-right_xx-small">
+                                            </lightning-button>
+                                        </template>
+                                        <template lwc:if={req.canClose}>
+                                            <lightning-button
+                                                label="Close"
+                                                variant="brand"
+                                                data-id={req.Id}
+                                                data-name={req.Name}
+                                                onclick={handleOpenCloseModal}>
+                                            </lightning-button>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+        </div>
+
+        <!-- Close Request Modal -->
+        <template lwc:if={showCloseModal}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title slds-hyphenate">Close Service Request {selectedRequestName}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-textarea
+                            name="resolutionNotes"
+                            label="Resolution Notes"
+                            value={resolutionNotesInput}
+                            placeholder="Enter summary of resolution before closing..."
+                            onchange={handleNotesChange}>
+                        </lightning-textarea>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCancelModal} class="slds-m-right_x-small"></lightning-button>
+                        <lightning-button label="Confirm Close" variant="brand" onclick={handleConfirmClose}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </lightning-card>
+</template>

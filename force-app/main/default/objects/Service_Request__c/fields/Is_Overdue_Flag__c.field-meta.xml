@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Overdue_Flag__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Stamped by scheduled automation or batch Apex when an open request passes its due date.</description>
+    <externalId>false</externalId>
+    <label>Overdue Flagged</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

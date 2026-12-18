@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Overdue__c</fullName>
+    <description>Returns true when an open request has passed its Due Date.</description>
+    <externalId>false</externalId>
+    <formula>AND(
+    NOT(ISPICKVAL(Status__c, "Closed")),
+    NOT(ISBLANK(Due_Date__c)),
+    Due_Date__c &lt; TODAY()
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Is Overdue</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Branch_Code__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Unique branch identifier used for external matching and Data Import Wizard upserts.</description>
+    <externalId>true</externalId>
+    <label>Branch Code</label>
+    <length>20</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

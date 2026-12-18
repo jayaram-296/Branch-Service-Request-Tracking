@@ -1,0 +1,77 @@
+.kpi-card {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e5e5e5;
+    background-color: #fafaf9;
+}
+
+.kpi-label {
+    font-size: 0.75rem;
+    color: #5c5c5c;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 0.25rem;
+}
+
+.kpi-total {
+    border-left: 4px solid #0176d3;
+}
+
+.kpi-open {
+    border-left: 4px solid #fe9339;
+}
+
+.kpi-overdue {
+    border-left: 4px solid #ea001e;
+}
+
+.kpi-closed {
+    border-left: 4px solid #2e844a;
+}
+
+.state-container {
+    position: relative;
+    min-height: 120px;
+}
+
+.empty-state {
+    background-color: #f3f3f3;
+    border-radius: 0.375rem;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.status-pill {
+    padding: 0.15rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-open {
+    background-color: #eef4ff;
+    color: #014486;
+}
+
+.status-closed {
+    background-color: #e6f4ea;
+    color: #1e6b3a;
+}
+
+.overdue-pill {
+    background-color: #fce4e4;
+    color: #ba0517;
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+}

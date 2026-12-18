@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Reference__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Unique demonstration customer reference ID used for upsert and duplicate checking.</description>
+    <externalId>true</externalId>
+    <label>Customer Reference</label>
+    <length>20</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

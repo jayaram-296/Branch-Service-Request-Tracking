@@ -1,0 +1,8 @@
+package.xml
+**/.DS_Store
+**/node_modules/**
+.sf/
+.sfdx/
+data/
+docs/
+README.md

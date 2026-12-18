@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_Open__c</fullName>
+    <description>Calculates elapsed days since creation, stopping at Closed Date when the request is closed.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    ISPICKVAL(Status__c, "Closed"),
+    IF(
+        ISBLANK(Closed_Date__c),
+        0,
+        Closed_Date__c - DATEVALUE(CreatedDate)
+    ),
+    TODAY() - DATEVALUE(CreatedDate)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Days Open</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

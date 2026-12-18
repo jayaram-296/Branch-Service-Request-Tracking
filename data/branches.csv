@@ -1,0 +1,9 @@
+Name,Branch_Code__c,Branch_Location__c,Region__c,Is_Active__c
+Visakhapatnam Main,MNB-001,Dwaraka Nagar Visakhapatnam,South,true
+Hyderabad Central,MNB-002,Banjara Hills Hyderabad,South,true
+Bengaluru MG Road,MNB-003,MG Road Bengaluru,South,true
+Chennai Anna Nagar,MNB-004,Anna Nagar Chennai,South,true
+Mumbai Fort,MNB-005,Fort Mumbai,West,true
+Delhi Connaught Place,MNB-006,Connaught Place New Delhi,North,true
+Kolkata Park Street,MNB-007,Park Street Kolkata,East,true
+Pune Shivajinagar,MNB-008,Shivajinagar Pune,West,true

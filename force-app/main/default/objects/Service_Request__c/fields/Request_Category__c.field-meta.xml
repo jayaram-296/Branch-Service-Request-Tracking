@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Request_Category__c</fullName>
+    <description>Category of banking service requested by the customer.</description>
+    <externalId>false</externalId>
+    <label>Request Category</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Contact Update</fullName>
+                <default>false</default>
+                <label>Contact Update</label>
+            </value>
+            <value>
+                <fullName>Account Statement</fullName>
+                <default>false</default>
+                <label>Account Statement</label>
+            </value>
+            <value>
+                <fullName>Debit Card Issue</fullName>
+                <default>false</default>
+                <label>Debit Card Issue</label>
+            </value>
+            <value>
+                <fullName>Account Services</fullName>
+                <default>false</default>
+                <label>Account Services</label>
+            </value>
+            <value>
+                <fullName>Cheque Book</fullName>
+                <default>false</default>
+                <label>Cheque Book</label>
+            </value>
+            <value>
+                <fullName>Digital Banking</fullName>
+                <default>false</default>
+                <label>Digital Banking</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

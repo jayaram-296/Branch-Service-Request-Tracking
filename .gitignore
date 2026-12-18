@@ -1,0 +1,7 @@
+.sf/
+.sfdx/
+.vscode/
+coverage/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+Name,Customer_Reference__c,Email__c,Phone__c,Customer_Segment__c
+Aarav Sharma,CUST-1001,aarav.sharma@example.com,9848011001,Retail
+Priya Nair,CUST-1002,priya.nair@example.com,9848011002,Priority
+Rohan Verma,CUST-1003,rohan.verma@example.com,9848011003,Retail
+Sneha Reddy,CUST-1004,sneha.reddy@example.com,9848011004,SME
+Vikram Patel,CUST-1005,vikram.patel@example.com,9848011005,Priority
+Ananya Iyer,CUST-1006,ananya.iyer@example.com,9848011006,Retail
+Karthik Rao,CUST-1007,karthik.rao@example.com,9848011007,SME
+Meera Kulkarni,CUST-1008,meera.kulkarni@example.com,9848011008,Retail
+Arjun Menon,CUST-1009,arjun.menon@example.com,9848011009,Priority
+Divya Krishnan,CUST-1010,divya.krishnan@example.com,9848011010,Retail
+Siddharth Joshi,CUST-1011,siddharth.joshi@example.com,9848011011,SME
+Neha Gupta,CUST-1012,neha.gupta@example.com,9848011012,Retail
